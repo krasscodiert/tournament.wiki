@@ -9,7 +9,6 @@
    Found: []string	
 } // as json
 ```
-- ### Errors:
 
 ## Login
 - ### Route: POST /login
@@ -37,8 +36,6 @@
 "Password wrong"
 
 "No User with this Username"
-
-- ### Errors: Database Errors
 
 ## Register
 - ### Route: POST /login
@@ -69,10 +66,27 @@
 
 "Registered"
 
-- ### Errors: 
+## Change Username/Password
+- ### Route: POST /changeData
+- ### Request:
+```json
+{
+  "$schema": "http://json-schema.org/schema#",
+  "title": "registerRequest",
+  "type": "object",
+  "properties": {
+    "displayname": {
+      "type": "string",
+      "description": "Displayname"
+    },
+    "password": {
+      "type": "string",
+      "description": "Password"
+    }
+  }
+}
+```
+- ### Return: string 
+"No sessionkey log in again"
 
-Database Errors
-
-UUID Error
-
-
+"Data Changes"
